@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cours Bases de Données</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Thème Vue (Mobile friendly) -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/vue.css">
+
+  <style>
+    /* 🎨 Améliorations visuelles & Mode Sombre */
+    :root {
+      /* Mode Clair adouci (plus doux pour les yeux) */
+      --base-bg: #fcfcfc;
+      /* Fond moins "blanc pur" */
+      --base-text: #34495e;
+      --sidebar-bg: #f8f9fa;
+      --sidebar-border: #efefef;
+      --code-bg: #f3f4f5;
+      --accent: #42b983;
+    }
+
+    /* Mode Sombre automatique (selon le système) */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --base-bg: #1a1b1e;
+        --base-text: #e0e0e0;
+        --sidebar-bg: #202225;
+        --sidebar-border: #2e3033;
+        --code-bg: #111111;
+        /* Noir profond pour les blocs */
+        --accent: #50caa0;
+      }
+
+      /* Overrides spécifiques Docsify Dark */
+      .markdown-section tr:nth-child(2n) {
+        background-color: #25272a !important;
+      }
+
+      .anchor span {
+        color: var(--base-text) !important;
+      }
+
+      /* 👨‍💻 Code : Blanc sur Noir + Couleurs Vives */
+      .markdown-section pre,
+      .markdown-section code {
+        background-color: #000000 !important;
+        /* Vrai noir */
+        color: #f8f8f2 !important;
+        /* Texte de base blanc */
+      }
+
+      /* Rendre la syntaxe lisible sur fond noir (Thème Dracula-like) */
+      .token.comment {
+        color: #999999 !important;
+      }
+
+      .token.keyword {
+        color: #ff79c6 !important;
+      }
+
+      /* Rose */
+      .token.string {
+        color: #f1fa8c !important;
+      }
+
+      /* Jaune */
+      .token.number {
+        color: #bd93f9 !important;
+      }
+
+      /* Violet */
+      .token.function {
+        color: #8be9fd !important;
+      }
+
+      /* Cyan */
+      .token.operator {
+        color: #ff79c6 !important;
+      }
+
+      .token.punctuation {
+        color: #f8f8f2 !important;
+      }
+
+      .token.class-name {
+        color: #8be9fd !important;
+      }
+    }
+
+    /* Application globale */
+    body {
+      background-color: var(--base-bg) !important;
+      color: var(--base-text) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 18px !important;
+      /* Augmentation de la taille de police de base */
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Ajustements Mobile Spécifiques */
+    @media screen and (max-width: 768px) {
+      body {
+        font-size: 19px !important;
+        /* Encore plus gros sur mobile */
+      }
+
+      .markdown-section {
+        padding: 2rem 15px !important;
+        /* Plus d'espace sur les bords */
+        max-width: 100% !important;
+        /* Utiliser toute la largeur disponible */
+      }
+
+      /* Rendre les titres plus lisibles sur petit écran */
+      .markdown-section h1 {
+        font-size: 2.2rem !important;
+      }
+
+      .markdown-section h2 {
+        font-size: 1.8rem !important;
+      }
+
+      .markdown-section h3 {
+        font-size: 1.5rem !important;
+      }
+
+      /* Zones de code scrollables confortablement */
+      .markdown-section pre {
+        font-size: 16px !important;
+        padding: 15px !important;
+      }
+    }
+
+    /* Sidebar propre */
+    .sidebar {
+      background-color: var(--sidebar-bg) !important;
+      border-right: 1px solid var(--sidebar-border) !important;
+    }
+
+    .sidebar-nav li a {
+      color: var(--base-text) !important;
+    }
+
+    /* Titres et Textes */
+    .markdown-section h1,
+    .markdown-section h2,
+    .markdown-section h3,
+    strong {
+      color: var(--base-text) !important;
+    }
+
+    .markdown-section a {
+      color: var(--accent) !important;
+      text-decoration: none;
+    }
+
+    /* Blocs Code & Citations "Pédagogiques" */
+    .markdown-section pre,
+    .markdown-section code {
+      background-color: var(--code-bg) !important;
+    }
+
+    .markdown-section blockquote {
+      background: var(--code-bg) !important;
+      border-left: 4px solid var(--accent) !important;
+      color: var(--base-text) !important;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Recherche et Navigation */
+    .search input {
+      background: var(--code-bg) !important;
+      color: var(--base-text) !important;
+      border: 1px solid var(--sidebar-border) !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+
+  <script>
+    window.$docsify = {
+      name: 'Cours Bases de Données',
+      repo: 'https://github.com/octavebahoun/cours_bdd',
+      loadSidebar: true,
+      subMaxLevel: 3, // Profondeur des titres dans la sidebar
+      // relativePath: true, // ❌ Désactivé pour stabiliser la navigation
+      search: 'auto', // Barre de recherche
+      pagination: {   // Navigation Précédent / Suivant
+        previousText: '⬅️ Précédent',
+        nextText: 'Suivant ➡️',
+        crossChapter: true,
+        crossChapterText: true,
+      }
+    }
+  </script>
+
+  <!-- Docsify Core -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
+
+  <!-- Plugins -->
+  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
+</body>
+
+</html>
